@@ -30,13 +30,13 @@ function navClass($page, $current) {
         
         <ul>
             <li>
-                <a href=".../../food-ordering-dashboard/public/index.php" class="<?= navClass('index.php', $currentPage) ?>">
+                <a href="../../food-ordering-dashboard/public/index.php" class="<?= navClass('index.php', $currentPage) ?>">
                     <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
                     Dashboard
                 </a>
             </li>
             <li>
-                <a href=".../../food-ordering-dashboard/public/products.php" class="<?= navClass('products.php', $currentPage) ?>">
+                <a href="../../food-ordering-dashboard/public/products.php" class="<?= navClass('products.php', $currentPage) ?>">
                     <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
                     Products
                 </a>
@@ -76,7 +76,7 @@ function navClass($page, $current) {
                 <p class="text-xs text-slate-400">admin@snackdash.com</p>
             </div>
         </div>
-        <a href="logout.php" class="flex items-center justify-center w-full px-4 py-2 text-sm text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-lg transition-colors border border-slate-700">
+        <a href="../../food-ordering-dashboard/public/logout.php" class="flex items-center justify-center w-full px-4 py-2 text-sm text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-lg transition-colors border border-slate-700">
             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
             Sign Out
         </a>

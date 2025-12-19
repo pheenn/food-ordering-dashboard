@@ -27,12 +27,23 @@ class OrderController {
     }
 
     public function store() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
 
-        $customerName = trim($_POST['customer_name']);
-        $status = $_POST['status'];
+        $customerName = trim($_POST['customer_name'] ?? '');
+        $status = $_POST['status'] ?? 'pending';
         $productIds = $_POST['product_id'] ?? [];
         $quantities = $_POST['quantity'] ?? [];
+
+        // Validate customer name
+        if (empty($customerName)) {
+            redirect('../../food-ordering-dashboard/public/orders.php', 'Customer name is required.', 'error');
+        }
+
+        // Validate status
+        $validStatuses = ['pending', 'completed', 'cancelled'];
+        if (!in_array($status, $validStatuses)) {
+            redirect('../../food-ordering-dashboard/public/orders.php', 'Invalid order status.', 'error');
+        }
 
         $items = [];
         for ($i = 0; $i < count($productIds); $i++) {
@@ -45,38 +56,39 @@ class OrderController {
         }
 
         if (empty($items)) {
-            // FIX: redirect to orders.php
-            redirect('orders.php', 'Order must contain at least one product.', 'error');
+            redirect('../../food-ordering-dashboard/public/orders.php', 'Order must contain at least one product.', 'error');
         }
 
         try {
             $this->orderModel->create($customerName, $status, $items);
-            // FIX: redirect to orders.php
-            redirect('orders.php', 'Order created successfully!');
+            redirect('../../food-ordering-dashboard/public/orders.php', 'Order created successfully!');
         } catch (\Exception $e) {
-            // FIX: redirect to orders.php
-            redirect('orders.php', 'Order Failed: ' . $e->getMessage(), 'error');
+            redirect('../../food-ordering-dashboard/public/orders.php', 'Order Failed: ' . $e->getMessage(), 'error');
         }
     }
 
     public function updateStatus() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
         
         $id = (int)$_POST['id'];
-        $status = $_POST['status'];
+        $status = $_POST['status'] ?? '';
+
+        // Validate status
+        $validStatuses = ['pending', 'completed', 'cancelled'];
+        if (!in_array($status, $validStatuses)) {
+            redirect('../../food-ordering-dashboard/public/orders.php', 'Invalid order status.', 'error');
+        }
 
         $this->orderModel->updateStatus($id, $status);
-        // FIX: redirect to orders.php
-        redirect('orders.php', 'Order status updated.');
+        redirect('../../food-ordering-dashboard/public/orders.php', 'Order status updated.');
     }
 
     public function delete() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
         
         $id = (int)$_POST['id'];
         $this->orderModel->delete($id);
-        // FIX: redirect to orders.php
-        redirect('orders.php', 'Order deleted.');
+        redirect('../../food-ordering-dashboard/public/orders.php', 'Order deleted.');
     }
 }
 ?>

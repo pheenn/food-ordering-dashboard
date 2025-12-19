@@ -16,23 +16,52 @@ class DashboardController {
 
     // --- Helpers ---
     private function uploadImage($file) {
-        $targetDir = __DIR__ . '/.../../food-ordering-dashboard/public/storage/products/';
+        $targetDir = __DIR__ . '/../../public/storage/products/';
         
         // Ensure dir exists
         if (!is_dir($targetDir)) mkdir($targetDir, 0775, true);
 
-        // Generate unique name
-        $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
+        // Allowed extensions
+        $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+        $allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+        
+        // Validate file
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            throw new \Exception("File upload error.");
+        }
+        
+        // Check file size (5MB max)
+        if ($file['size'] > 5000000) {
+            throw new \Exception("File too large (Max 5MB).");
+        }
+
+        // Validate MIME type
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+        $mimeType = finfo_file($finfo, $file['tmp_name']);
+        finfo_close($finfo);
+        
+        if (!in_array($mimeType, $allowedMimeTypes)) {
+            throw new \Exception("Invalid file type. Only JPG, PNG, GIF, and WebP images are allowed.");
+        }
+        
+        // Validate image
+        $check = getimagesize($file['tmp_name']);
+        if ($check === false) {
+            throw new \Exception("File is not a valid image.");
+        }
+
+        // Validate extension
+        $extension = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+        if (!in_array($extension, $allowedExtensions)) {
+            throw new \Exception("Invalid file extension.");
+        }
+
+        // Generate unique filename
         $filename = uniqid('prod_') . '.' . $extension;
         $targetFile = $targetDir . $filename;
 
-        // Validation (Basic)
-        $check = getimagesize($file['tmp_name']);
-        if ($check === false) throw new \Exception("File is not an image.");
-        if ($file['size'] > 5000000) throw new \Exception("File too large (Max 5MB).");
-
         if (move_uploaded_file($file['tmp_name'], $targetFile)) {
-            return $filename; // Return just the filename
+            return $filename;
         }
         throw new \Exception("Failed to upload image.");
     }
@@ -69,37 +98,56 @@ class DashboardController {
     // --- Actions ---
 
     public function store() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
 
         try {
+            // Validate required fields
+            $sku = trim($_POST['sku'] ?? '');
+            $name = trim($_POST['name'] ?? '');
+            $category = trim($_POST['category'] ?? '');
+            $price = $_POST['price'] ?? 0;
+            $stock = $_POST['stock'] ?? 0;
+
+            if (empty($sku) || empty($name) || empty($category)) {
+                throw new \Exception("SKU, name, and category are required.");
+            }
+
+            if ($price < 0) {
+                throw new \Exception("Price must be a positive number.");
+            }
+
+            if ($stock < 0) {
+                throw new \Exception("Stock must be a non-negative number.");
+            }
+
             $imageFilename = null;
             if (!empty($_FILES['image']['name'])) {
                 $imageFilename = $this->uploadImage($_FILES['image']);
             }
 
             $data = [
-                'sku' => trim($_POST['sku']),
-                'name' => trim($_POST['name']),
-                'category' => $_POST['category'],
-                'price' => (float)$_POST['price'],
-                'stock' => (int)$_POST['stock'],
+                'sku' => $sku,
+                'name' => $name,
+                'category' => $category,
+                'price' => (float)$price,
+                'stock' => (int)$stock,
                 'image_url' => $imageFilename 
             ];
 
             $this->productModel->create($data);
-            redirect('products.php', 'Product created successfully!');
+            redirect('../../food-ordering-dashboard/public/products.php', 'Product created successfully!');
         } catch (\Exception $e) {
-            redirect('products.php', 'Error: ' . $e->getMessage(), 'error');
+            redirect('../../food-ordering-dashboard/public/products.php', 'Error: ' . $e->getMessage(), 'error');
         }
     }
 
     public function update() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
         
         $id = (int)$_POST['id'];
         $product = $this->productModel->find($id);
         
-        if (!$product) redirect('products.php', 'Product not found', 'error');
+        if (!$product) redirect('../../food-ordering-dashboard/public/products.php', 'Product not found', 'error');
 
         try {
             $imageFilename = $product['image_url']; 
@@ -109,7 +157,7 @@ class DashboardController {
                 $imageFilename = $this->uploadImage($_FILES['image']);
                 
                 if ($product['image_url'] && !filter_var($product['image_url'], FILTER_VALIDATE_URL)) {
-                    $oldPath = __DIR__ . '/.../../food-ordering-dashboard/public/storage/products/' . $product['image_url'];
+                    $oldPath = __DIR__ . '/../../public/storage/products/' . $product['image_url'];
                     if (file_exists($oldPath)) unlink($oldPath);
                 }
             }
@@ -124,27 +172,27 @@ class DashboardController {
             ];
 
             $this->productModel->update($id, $data);
-            redirect('products.php', 'Product updated successfully!');
+            redirect('../../food-ordering-dashboard/public/products.php', 'Product updated successfully!');
 
         } catch (\Exception $e) {
-            redirect('products.php', 'Update failed: ' . $e->getMessage(), 'error');
+            redirect('../../food-ordering-dashboard/public/products.php', 'Update failed: ' . $e->getMessage(), 'error');
         }
     }
 
     public function delete() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
         
         $id = (int)$_POST['id'];
         $product = $this->productModel->find($id);
 
         if ($product) {
             if ($product['image_url'] && !filter_var($product['image_url'], FILTER_VALIDATE_URL)) {
-                $path = __DIR__ . '/.../../food-ordering-dashboard/public/storage/products/' . $product['image_url'];
+                $path = __DIR__ . '/../../public/storage/products/' . $product['image_url'];
                 if (file_exists($path)) unlink($path);
             }
             $this->productModel->delete($id);
         }
         
-        redirect('products.php', 'Product deleted.');
+        redirect('../../food-ordering-dashboard/public/products.php', 'Product deleted.');
     }
 }

@@ -36,13 +36,24 @@ function redirect($url, $message = null, $type = 'success') {
 // 5. Global CSRF Token
 if (empty($_SESSION['csrf_token'])) $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
+// 5b. CSRF Validation Helper
+function validateCSRF() {
+    if (!isset($_POST['csrf_token']) || !isset($_SESSION['csrf_token'])) {
+        http_response_code(403);
+        die('CSRF token validation failed. Please refresh the page and try again.');
+    }
+    if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
+        http_response_code(403);
+        die('Invalid CSRF token. Please refresh the page and try again.');
+    }
+}
+
 // 6. Auth Middleware
 $publicPages = ['login.php', 'reset_password.php', 'check_session.php'];
 $currentPage = basename($_SERVER['PHP_SELF']);
 
 // If user is NOT logged in AND current page is NOT public -> Redirect to Login
 if (!isset($_SESSION['user_id']) && !in_array($currentPage, $publicPages)) {
-    header("Location: ../../food-ordering-dashboard/public/login.php");
-    exit;
+    redirect('../../food-ordering-dashboard/public/login.php');
 }
 ?>

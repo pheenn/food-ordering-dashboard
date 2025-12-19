@@ -179,7 +179,7 @@
 </div>
 
 <!-- Hidden Delete Form -->
-<form id="deleteForm" method="POST" action="users.php?action=delete">
+<form id="deleteForm" method="POST" action="../../food-ordering-dashboard/public/users.php?action=delete">
     <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
     <input type="hidden" name="id" id="deleteInputId">
 </form>
@@ -240,7 +240,7 @@
         
         if (mode === 'edit' && user) {
             title.textContent = 'Edit User';
-            form.action = 'users.php?action=update';
+            form.action = '../../food-ordering-dashboard/public/users.php?action=update';
             
             document.getElementById('userId').value = user.id;
             document.getElementById('name').value = user.name;
@@ -252,7 +252,7 @@
             passwordHint.classList.remove('hidden');
         } else {
             title.textContent = 'New User';
-            form.action = 'users.php?action=store';
+            form.action = '../../food-ordering-dashboard/public/users.php?action=store';
             form.reset();
             document.getElementById('userId').value = '';
             

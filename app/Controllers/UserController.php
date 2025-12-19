@@ -17,7 +17,7 @@ class UserController {
     }
 
     public function store() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
 
         $username = trim($_POST['username']);
         $role = $_POST['role'];
@@ -25,12 +25,12 @@ class UserController {
         // Validate Role
         $allowedRoles = ['admin', 'staff', 'customer'];
         if (!in_array($role, $allowedRoles)) {
-            redirect('users.php', 'Invalid role selected.', 'error');
+            redirect('../../food-ordering-dashboard/public/users.php', 'Invalid role selected.', 'error');
         }
         
         // Basic check for duplicate username
         if ($this->userModel->findByUsername($username)) {
-            redirect('users.php', 'Username already taken.', 'error');
+            redirect('../../food-ordering-dashboard/public/users.php', 'Username already taken.', 'error');
         }
 
         $data = [
@@ -42,14 +42,14 @@ class UserController {
 
         try {
             $this->userModel->create($data);
-            redirect('users.php', 'User created successfully!');
+            redirect('../../food-ordering-dashboard/public/users.php', 'User created successfully!');
         } catch (\Exception $e) {
-            redirect('users.php', 'Error: ' . $e->getMessage(), 'error');
+            redirect('../../food-ordering-dashboard/public/users.php', 'Error: ' . $e->getMessage(), 'error');
         }
     }
 
     public function update() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
         
         $id = (int)$_POST['id'];
         $role = $_POST['role'];
@@ -57,7 +57,7 @@ class UserController {
         // Validate Role
         $allowedRoles = ['admin', 'staff', 'customer'];
         if (!in_array($role, $allowedRoles)) {
-            redirect('users.php', 'Invalid role selected.', 'error');
+            redirect('../../food-ordering-dashboard/public/users.php', 'Invalid role selected.', 'error');
         }
         
         $data = [
@@ -76,23 +76,23 @@ class UserController {
                 $_SESSION['user_role'] = $data['role'];
             }
 
-            redirect('users.php', 'User updated successfully!');
+            redirect('../../food-ordering-dashboard/public/users.php', 'User updated successfully!');
         } catch (\Exception $e) {
-            redirect('users.php', 'Update failed: ' . $e->getMessage(), 'error');
+            redirect('../../food-ordering-dashboard/public/users.php', 'Update failed: ' . $e->getMessage(), 'error');
         }
     }
 
     public function delete() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
         
         $id = (int)$_POST['id'];
 
         // Prevent self-deletion
         if ($id == $_SESSION['user_id']) {
-            redirect('users.php', 'You cannot delete your own account.', 'error');
+            redirect('../../food-ordering-dashboard/public/users.php', 'You cannot delete your own account.', 'error');
         }
 
         $this->userModel->delete($id);
-        redirect('users.php', 'User deleted.');
+        redirect('../../food-ordering-dashboard/public/users.php', 'User deleted.');
     }
 }

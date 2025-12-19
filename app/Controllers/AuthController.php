@@ -13,14 +13,13 @@ class AuthController {
 
     public function loginForm() {
         if (isset($_SESSION['user_id'])) {
-            // FIX: redirect to index.php directly
-            redirect('../../public/index.php');
+            redirect('../../food-ordering-dashboard/public/index.php');
         }
         require __DIR__ . '/../../resources/views/login.php';
     }
 
     public function login() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
 
         $username = trim($_POST['username']);
         $password = $_POST['password'];
@@ -32,7 +31,7 @@ class AuthController {
             $_SESSION['user_name'] = $user['name'];
             $_SESSION['user_role'] = $user['role'];
             
-            redirect('index.php', 'Welcome back, ' . $user['name'] . '!');
+            redirect('../../food-ordering-dashboard/public/index.php', 'Welcome back, ' . $user['name'] . '!');
         } else {
             redirect('../../food-ordering-dashboard/public/login.php', 'Invalid credentials.', 'error');
         }
@@ -40,8 +39,7 @@ class AuthController {
 
     public function logout() {
         session_destroy();
-        header("Location: ../../food-ordering-dashboard/public/login.php");
-        exit;
+        redirect('../../food-ordering-dashboard/public/login.php', 'Logged out successfully');
     }
 }
 ?>
