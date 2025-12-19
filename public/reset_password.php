@@ -18,7 +18,7 @@ try {
 
     echo "<h1>Success!</h1>";
     echo "<p>Password for user <strong>'admin'</strong> has been reset to: <strong>$newPassword</strong></p>";
-    echo "<p><a href='login.php'>Go to Login Page</a></p>";
+    echo "<p><a href='../../food-ordering-dashboard/public/login.php'>Go to Login Page</a></p>";
 
 } catch (PDOException $e) {
     echo "<h1>Error</h1>";

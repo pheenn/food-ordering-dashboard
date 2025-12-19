@@ -29,7 +29,7 @@
                 <p class="text-slate-400 text-sm mt-1">Sign in to manage your inventory</p>
             </div>
 
-            <form action="login.php" method="POST">
+            <form action="../../food-ordering-dashboard/public/login.php" method="POST">
                 <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
 
                 <div class="space-y-5">
