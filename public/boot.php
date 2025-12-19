@@ -42,7 +42,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
 // If user is NOT logged in AND current page is NOT public -> Redirect to Login
 if (!isset($_SESSION['user_id']) && !in_array($currentPage, $publicPages)) {
-    header("Location: login.php");
+    header("Location: ../../food-ordering-dashboard/public/login.php");
     exit;
 }
 ?>

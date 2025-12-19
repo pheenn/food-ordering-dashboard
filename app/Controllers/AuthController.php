@@ -40,7 +40,7 @@ class AuthController {
 
     public function logout() {
         session_destroy();
-        header("Location: login.php"); // Ensure this points to login.php
+        header("Location: ../../food-ordering-dashboard/public/login.php");
         exit;
     }
 }

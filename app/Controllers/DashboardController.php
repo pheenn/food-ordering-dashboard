@@ -63,7 +63,7 @@ class DashboardController {
 
     public function logout() {
         session_destroy();
-        redirect('login.php', 'Logged out successfully');
+        redirect('../../food-ordering-dashboard/public/login.php', 'Logged out successfully');
     }
 
     // --- Actions ---
