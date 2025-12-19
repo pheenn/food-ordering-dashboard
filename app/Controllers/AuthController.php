@@ -19,7 +19,7 @@ class AuthController {
     }
 
     public function login() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
 
         $username = trim($_POST['username']);
         $password = $_POST['password'];

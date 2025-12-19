@@ -18,7 +18,7 @@ class SettingsController {
     }
 
     public function updateProfile() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
 
         $id = $_SESSION['user_id'];
         $name = trim($_POST['name']);
@@ -53,7 +53,7 @@ class SettingsController {
     }
 
     public function updatePassword() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
 
         $id = $_SESSION['user_id'];
         $currentPassword = $_POST['current_password'];

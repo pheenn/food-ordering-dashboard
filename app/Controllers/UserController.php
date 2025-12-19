@@ -17,7 +17,7 @@ class UserController {
     }
 
     public function store() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
 
         $username = trim($_POST['username']);
         $role = $_POST['role'];
@@ -49,7 +49,7 @@ class UserController {
     }
 
     public function update() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
         
         $id = (int)$_POST['id'];
         $role = $_POST['role'];
@@ -83,7 +83,7 @@ class UserController {
     }
 
     public function delete() {
-        if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) die('Invalid CSRF');
+        validateCSRF();
         
         $id = (int)$_POST['id'];
 
