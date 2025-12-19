@@ -237,7 +237,7 @@
 </div>
 
 <!-- Hidden Delete Form for SweetAlert -->
-<form id="deleteForm" method="POST" action="products.php?action=delete">
+<form id="deleteForm" method="POST" action="../../food-ordering-dashboard/public/products.php?action=delete">
     <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
     <input type="hidden" name="id" id="deleteInputId">
 </form>
@@ -303,7 +303,7 @@
         
         if (mode === 'edit' && product) {
             title.textContent = 'Edit Product';
-            form.action = 'products.php?action=update';
+            form.action = '../../food-ordering-dashboard/public/products.php?action=update';
             
             // Populate Fields
             document.getElementById('productId').value = product.id;
@@ -327,7 +327,7 @@
             }
         } else {
             title.textContent = 'Add New Product';
-            form.action = 'products.php?action=store';
+            form.action = '../../food-ordering-dashboard/public/products.php?action=store';
             form.reset();
             document.getElementById('productId').value = '';
             

@@ -71,7 +71,7 @@
             <div class="mt-8 text-center border-t border-white/10 pt-6">
                 <p class="text-xs text-slate-500">
                     <span class="block mb-1">Having trouble?</span>
-                    <a href="reset_password.php" target="_blank" class="text-orange-400 hover:text-orange-300 font-medium underline">Reset Admin Password</a>
+                    <a href="../../food-ordering-dashboard/public/reset_password.php" target="_blank" class="text-orange-400 hover:text-orange-300 font-medium underline">Reset Admin Password</a>
                 </p>
             </div>
         </div>

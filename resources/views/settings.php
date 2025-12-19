@@ -66,7 +66,7 @@
                     <div class="px-6 py-4 border-b border-slate-50 flex justify-between items-center">
                         <h3 class="font-bold text-slate-800">Profile Information</h3>
                     </div>
-                    <form action="settings.php?action=updateProfile" method="POST" class="p-6 space-y-5">
+                    <form action="../../food-ordering-dashboard/public/settings.php?action=updateProfile" method="POST" class="p-6 space-y-5">
                         <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
                         
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -94,7 +94,7 @@
                         <h3 class="font-bold text-slate-800">Change Password</h3>
                         <span class="text-xs text-orange-600 font-bold bg-orange-100 px-2 py-1 rounded">Secure</span>
                     </div>
-                    <form action="settings.php?action=updatePassword" method="POST" class="p-6 space-y-5">
+                    <form action="../../food-ordering-dashboard/public/settings.php?action=updatePassword" method="POST" class="p-6 space-y-5">
                         <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
 
                         <div>

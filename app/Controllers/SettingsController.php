@@ -28,7 +28,7 @@ class SettingsController {
         $stmt = $this->pdo->prepare("SELECT id FROM users WHERE username = :username AND id != :id");
         $stmt->execute([':username' => $username, ':id' => $id]);
         if ($stmt->fetch()) {
-            redirect('settings.php', 'Username already taken.', 'error');
+            redirect('../../food-ordering-dashboard/public/settings.php', 'Username already taken.', 'error');
         }
 
         $currentUser = $this->userModel->find($id);
@@ -46,9 +46,9 @@ class SettingsController {
             // Update Session
             $_SESSION['user_name'] = $name;
             
-            redirect('settings.php', 'Profile updated successfully!');
+            redirect('../../food-ordering-dashboard/public/settings.php', 'Profile updated successfully!');
         } catch (\Exception $e) {
-            redirect('settings.php', 'Error: ' . $e->getMessage(), 'error');
+            redirect('../../food-ordering-dashboard/public/settings.php', 'Error: ' . $e->getMessage(), 'error');
         }
     }
 
@@ -61,13 +61,13 @@ class SettingsController {
         $confirmPassword = $_POST['confirm_password'];
 
         if ($newPassword !== $confirmPassword) {
-            redirect('settings.php', 'New passwords do not match.', 'error');
+            redirect('../../food-ordering-dashboard/public/settings.php', 'New passwords do not match.', 'error');
         }
 
         // Verify current password
         $user = $this->userModel->find($id);
         if (!password_verify($currentPassword, $user['password'])) {
-            redirect('settings.php', 'Current password is incorrect.', 'error');
+            redirect('../../food-ordering-dashboard/public/settings.php', 'Current password is incorrect.', 'error');
         }
 
         // Prepare data for update
@@ -80,9 +80,9 @@ class SettingsController {
 
         try {
             $this->userModel->update($id, $data);
-            redirect('settings.php', 'Password changed successfully!');
+            redirect('../../food-ordering-dashboard/public/settings.php', 'Password changed successfully!');
         } catch (\Exception $e) {
-            redirect('settings.php', 'Error: ' . $e->getMessage(), 'error');
+            redirect('../../food-ordering-dashboard/public/settings.php', 'Error: ' . $e->getMessage(), 'error');
         }
     }
 }

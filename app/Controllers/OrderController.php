@@ -45,17 +45,14 @@ class OrderController {
         }
 
         if (empty($items)) {
-            // FIX: redirect to orders.php
-            redirect('orders.php', 'Order must contain at least one product.', 'error');
+            redirect('../../food-ordering-dashboard/public/orders.php', 'Order must contain at least one product.', 'error');
         }
 
         try {
             $this->orderModel->create($customerName, $status, $items);
-            // FIX: redirect to orders.php
-            redirect('orders.php', 'Order created successfully!');
+            redirect('../../food-ordering-dashboard/public/orders.php', 'Order created successfully!');
         } catch (\Exception $e) {
-            // FIX: redirect to orders.php
-            redirect('orders.php', 'Order Failed: ' . $e->getMessage(), 'error');
+            redirect('../../food-ordering-dashboard/public/orders.php', 'Order Failed: ' . $e->getMessage(), 'error');
         }
     }
 
@@ -66,8 +63,7 @@ class OrderController {
         $status = $_POST['status'];
 
         $this->orderModel->updateStatus($id, $status);
-        // FIX: redirect to orders.php
-        redirect('orders.php', 'Order status updated.');
+        redirect('../../food-ordering-dashboard/public/orders.php', 'Order status updated.');
     }
 
     public function delete() {
@@ -75,8 +71,7 @@ class OrderController {
         
         $id = (int)$_POST['id'];
         $this->orderModel->delete($id);
-        // FIX: redirect to orders.php
-        redirect('orders.php', 'Order deleted.');
+        redirect('../../food-ordering-dashboard/public/orders.php', 'Order deleted.');
     }
 }
 ?>
