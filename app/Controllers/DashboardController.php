@@ -16,7 +16,7 @@ class DashboardController {
 
     // --- Helpers ---
     private function uploadImage($file) {
-        $targetDir = __DIR__ . '/../../public/storage/products/';
+        $targetDir = __DIR__ . '/.../../food-ordering-dashboard/public/storage/products/';
         
         // Ensure dir exists
         if (!is_dir($targetDir)) mkdir($targetDir, 0775, true);
@@ -63,7 +63,7 @@ class DashboardController {
 
     public function logout() {
         session_destroy();
-        redirect('/?route=/', 'Logged out successfully');
+        redirect('login.php', 'Logged out successfully');
     }
 
     // --- Actions ---
@@ -87,9 +87,9 @@ class DashboardController {
             ];
 
             $this->productModel->create($data);
-            redirect('/?route=products', 'Product created successfully!');
+            redirect('products.php', 'Product created successfully!');
         } catch (\Exception $e) {
-            redirect('/?route=products', 'Error: ' . $e->getMessage(), 'error');
+            redirect('products.php', 'Error: ' . $e->getMessage(), 'error');
         }
     }
 
@@ -99,7 +99,7 @@ class DashboardController {
         $id = (int)$_POST['id'];
         $product = $this->productModel->find($id);
         
-        if (!$product) redirect('/?route=products', 'Product not found', 'error');
+        if (!$product) redirect('products.php', 'Product not found', 'error');
 
         try {
             $imageFilename = $product['image_url']; 
@@ -109,7 +109,7 @@ class DashboardController {
                 $imageFilename = $this->uploadImage($_FILES['image']);
                 
                 if ($product['image_url'] && !filter_var($product['image_url'], FILTER_VALIDATE_URL)) {
-                    $oldPath = __DIR__ . '/../../public/storage/products/' . $product['image_url'];
+                    $oldPath = __DIR__ . '/.../../food-ordering-dashboard/public/storage/products/' . $product['image_url'];
                     if (file_exists($oldPath)) unlink($oldPath);
                 }
             }
@@ -124,10 +124,10 @@ class DashboardController {
             ];
 
             $this->productModel->update($id, $data);
-            redirect('/?route=products', 'Product updated successfully!');
+            redirect('products.php', 'Product updated successfully!');
 
         } catch (\Exception $e) {
-            redirect('/?route=products', 'Update failed: ' . $e->getMessage(), 'error');
+            redirect('products.php', 'Update failed: ' . $e->getMessage(), 'error');
         }
     }
 
@@ -139,12 +139,12 @@ class DashboardController {
 
         if ($product) {
             if ($product['image_url'] && !filter_var($product['image_url'], FILTER_VALIDATE_URL)) {
-                $path = __DIR__ . '/../../public/storage/products/' . $product['image_url'];
+                $path = __DIR__ . '/.../../food-ordering-dashboard/public/storage/products/' . $product['image_url'];
                 if (file_exists($path)) unlink($path);
             }
             $this->productModel->delete($id);
         }
         
-        redirect('/?route=products', 'Product deleted.');
+        redirect('products.php', 'Product deleted.');
     }
 }

@@ -25,12 +25,12 @@ class UserController {
         // Validate Role
         $allowedRoles = ['admin', 'staff', 'customer'];
         if (!in_array($role, $allowedRoles)) {
-            redirect('/?route=users', 'Invalid role selected.', 'error');
+            redirect('users.php', 'Invalid role selected.', 'error');
         }
         
         // Basic check for duplicate username
         if ($this->userModel->findByUsername($username)) {
-            redirect('/?route=users', 'Username already taken.', 'error');
+            redirect('users.php', 'Username already taken.', 'error');
         }
 
         $data = [
@@ -42,9 +42,9 @@ class UserController {
 
         try {
             $this->userModel->create($data);
-            redirect('/?route=users', 'User created successfully!');
+            redirect('users.php', 'User created successfully!');
         } catch (\Exception $e) {
-            redirect('/?route=users', 'Error: ' . $e->getMessage(), 'error');
+            redirect('users.php', 'Error: ' . $e->getMessage(), 'error');
         }
     }
 
@@ -57,7 +57,7 @@ class UserController {
         // Validate Role
         $allowedRoles = ['admin', 'staff', 'customer'];
         if (!in_array($role, $allowedRoles)) {
-            redirect('/?route=users', 'Invalid role selected.', 'error');
+            redirect('users.php', 'Invalid role selected.', 'error');
         }
         
         $data = [
@@ -76,9 +76,9 @@ class UserController {
                 $_SESSION['user_role'] = $data['role'];
             }
 
-            redirect('/?route=users', 'User updated successfully!');
+            redirect('users.php', 'User updated successfully!');
         } catch (\Exception $e) {
-            redirect('/?route=users', 'Update failed: ' . $e->getMessage(), 'error');
+            redirect('users.php', 'Update failed: ' . $e->getMessage(), 'error');
         }
     }
 
@@ -89,10 +89,10 @@ class UserController {
 
         // Prevent self-deletion
         if ($id == $_SESSION['user_id']) {
-            redirect('/?route=users', 'You cannot delete your own account.', 'error');
+            redirect('users.php', 'You cannot delete your own account.', 'error');
         }
 
         $this->userModel->delete($id);
-        redirect('/?route=users', 'User deleted.');
+        redirect('users.php', 'User deleted.');
     }
 }

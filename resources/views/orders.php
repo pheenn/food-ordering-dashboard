@@ -86,7 +86,7 @@
                                 <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded border border-slate-200"><?= $order['item_count'] ?></span>
                             </td>
                             <td class="px-6 py-4 align-middle text-center">
-                                <form action="?route=order/updateStatus" method="POST" class="inline-block">
+                                <form action="orders.php?action=updateStatus" method="POST" class="inline-block">
                                     <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
                                     <input type="hidden" name="id" value="<?= $order['id'] ?>">
                                     <select name="status" onchange="this.form.submit()" class="text-xs font-bold border-0 rounded-full px-2 py-1 cursor-pointer focus:ring-0 <?= $statusClass ?>">
@@ -135,7 +135,7 @@
             <div id="progressBar" class="bg-orange-500 h-1.5 transition-all duration-300" style="width: 33%"></div>
         </div>
         
-        <form action="?route=order/store" method="POST" id="wizardForm" class="flex-1 overflow-y-auto flex flex-col">
+        <form action="orders.php?action=store" method="POST" id="wizardForm" class="flex-1 overflow-y-auto flex flex-col">
             <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
             
             <div class="p-8 flex-1">
@@ -269,7 +269,7 @@
 </div>
 
 <!-- Delete Form -->
-<form id="deleteForm" method="POST" action="?route=order/delete">
+<form id="deleteForm" method="POST" action="orders.php?action=delete">
     <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
     <input type="hidden" name="id" id="deleteInputId">
 </form>

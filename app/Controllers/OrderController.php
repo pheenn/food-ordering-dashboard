@@ -45,14 +45,17 @@ class OrderController {
         }
 
         if (empty($items)) {
-            redirect('/?route=orders', 'Order must contain at least one product.', 'error');
+            // FIX: redirect to orders.php
+            redirect('orders.php', 'Order must contain at least one product.', 'error');
         }
 
         try {
             $this->orderModel->create($customerName, $status, $items);
-            redirect('/?route=orders', 'Order created successfully!');
+            // FIX: redirect to orders.php
+            redirect('orders.php', 'Order created successfully!');
         } catch (\Exception $e) {
-            redirect('/?route=orders', 'Order Failed: ' . $e->getMessage(), 'error');
+            // FIX: redirect to orders.php
+            redirect('orders.php', 'Order Failed: ' . $e->getMessage(), 'error');
         }
     }
 
@@ -63,7 +66,8 @@ class OrderController {
         $status = $_POST['status'];
 
         $this->orderModel->updateStatus($id, $status);
-        redirect('/?route=orders', 'Order status updated.');
+        // FIX: redirect to orders.php
+        redirect('orders.php', 'Order status updated.');
     }
 
     public function delete() {
@@ -71,6 +75,8 @@ class OrderController {
         
         $id = (int)$_POST['id'];
         $this->orderModel->delete($id);
-        redirect('/?route=orders', 'Order deleted.');
+        // FIX: redirect to orders.php
+        redirect('orders.php', 'Order deleted.');
     }
 }
+?>

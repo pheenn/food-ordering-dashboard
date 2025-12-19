@@ -29,7 +29,7 @@
                 <p class="text-slate-400 text-sm mt-1">Sign in to manage your inventory</p>
             </div>
 
-            <form action="?route=auth/login" method="POST">
+            <form action="login.php" method="POST">
                 <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
 
                 <div class="space-y-5">
@@ -71,7 +71,7 @@
             <div class="mt-8 text-center border-t border-white/10 pt-6">
                 <p class="text-xs text-slate-500">
                     <span class="block mb-1">Having trouble?</span>
-                    <a href="/reset_password.php" target="_blank" class="text-orange-400 hover:text-orange-300 font-medium underline">Reset Admin Password</a>
+                    <a href="reset_password.php" target="_blank" class="text-orange-400 hover:text-orange-300 font-medium underline">Reset Admin Password</a>
                 </p>
             </div>
         </div>

@@ -28,7 +28,7 @@ class SettingsController {
         $stmt = $this->pdo->prepare("SELECT id FROM users WHERE username = :username AND id != :id");
         $stmt->execute([':username' => $username, ':id' => $id]);
         if ($stmt->fetch()) {
-            redirect('/?route=settings', 'Username already taken.', 'error');
+            redirect('settings.php', 'Username already taken.', 'error');
         }
 
         $currentUser = $this->userModel->find($id);
@@ -46,9 +46,9 @@ class SettingsController {
             // Update Session
             $_SESSION['user_name'] = $name;
             
-            redirect('/?route=settings', 'Profile updated successfully!');
+            redirect('settings.php', 'Profile updated successfully!');
         } catch (\Exception $e) {
-            redirect('/?route=settings', 'Error: ' . $e->getMessage(), 'error');
+            redirect('settings.php', 'Error: ' . $e->getMessage(), 'error');
         }
     }
 
@@ -61,13 +61,13 @@ class SettingsController {
         $confirmPassword = $_POST['confirm_password'];
 
         if ($newPassword !== $confirmPassword) {
-            redirect('/?route=settings', 'New passwords do not match.', 'error');
+            redirect('settings.php', 'New passwords do not match.', 'error');
         }
 
         // Verify current password
         $user = $this->userModel->find($id);
         if (!password_verify($currentPassword, $user['password'])) {
-            redirect('/?route=settings', 'Current password is incorrect.', 'error');
+            redirect('settings.php', 'Current password is incorrect.', 'error');
         }
 
         // Prepare data for update
@@ -80,9 +80,9 @@ class SettingsController {
 
         try {
             $this->userModel->update($id, $data);
-            redirect('/?route=settings', 'Password changed successfully!');
+            redirect('settings.php', 'Password changed successfully!');
         } catch (\Exception $e) {
-            redirect('/?route=settings', 'Error: ' . $e->getMessage(), 'error');
+            redirect('settings.php', 'Error: ' . $e->getMessage(), 'error');
         }
     }
 }
